@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Crypto Wallet - BTC, ETH, USDT</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>AI Crypto Wallet</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-page="wallet">
+                    <i class="fas fa-wallet"></i>
+                    <span>Wallet</span>
+                </li>
+                <li class="nav-item" data-page="send">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Send</span>
+                </li>
+                <li class="nav-item" data-page="receive">
+                    <i class="fas fa-qrcode"></i>
+                    <span>Receive</span>
+                </li>
+                <li class="nav-item" data-page="ai-suggestions">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Suggestions</span>
+                </li>
+                <li class="nav-item" data-page="learning">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Learn Crypto</span>
+                </li>
+                <li class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page active">
+                <header class="page-header">
+                    <h1>Dashboard</h1>
+                    <div class="total-balance">
+                        <span class="label">Total Balance</span>
+                        <span class="amount" id="totalBalance">$0.00</span>
+                    </div>
+                </header>
+
+                <div class="crypto-cards">
+                    <div class="crypto-card btc">
+                        <div class="card-header">
+                            <i class="fab fa-bitcoin"></i>
+                            <span>Bitcoin</span>
+                        </div>
+                        <div class="card-body">
+                            <span class="balance" id="btcBalance">0.0000 BTC</span>
+                            <span class="value" id="btcValue">$0.00</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="change positive">+2.45%</span>
+                        </div>
+                    </div>
+
+                    <div class="crypto-card eth">
+                        <div class="card-header">
+                            <i class="fab fa-ethereum"></i>
+                            <span>Ethereum</span>
+                        </div>
+                        <div class="card-body">
+                            <span class="balance" id="ethBalance">0.0000 ETH</span>
+                            <span class="value" id="ethValue">$0.00</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="change positive">+1.82%</span>
+                        </div>
+                    </div>
+
+                    <div class="crypto-card usdt">
+                        <div class="card-header">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>Tether USDT</span>
+                        </div>
+                        <div class="card-body">
+                            <span class="balance" id="usdtBalance">0.00 USDT</span>
+                            <span class="value" id="usdtValue">$0.00</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="change neutral">0.00%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-transactions">
+                    <h2>Recent Transactions</h2>
+                    <div class="transactions-list" id="transactionsList">
+                        <div class="empty-state">
+                            <i class="fas fa-receipt"></i>
+                            <p>No transactions yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wallet Page -->
+            <div id="wallet" class="page">
+                <header class="page-header">
+                    <h1>My Wallet</h1>
+                </header>
+
+                <div class="wallet-actions">
+                    <button class="action-btn" onclick="navigateTo('send')">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Send</span>
+                    </button>
+                    <button class="action-btn" onclick="navigateTo('receive')">
+                        <i class="fas fa-download"></i>
+                        <span>Receive</span>
+                    </button>
+                    <button class="action-btn" onclick="simulateDeposit()">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Funds</span>
+                    </button>
+                </div>
+
+                <div class="assets-list">
+                    <h2>Your Assets</h2>
+                    <div class="asset-item">
+                        <div class="asset-info">
+                            <i class="fab fa-bitcoin btc-icon"></i>
+                            <div>
+                                <span class="asset-name">Bitcoin</span>
+                                <span class="asset-symbol">BTC</span>
+                            </div>
+                        </div>
+                        <div class="asset-amount">
+                            <span class="amount" id="walletBtcBalance">0.0000</span>
+                            <span class="value" id="walletBtcValue">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="asset-item">
+                        <div class="asset-info">
+                            <i class="fab fa-ethereum eth-icon"></i>
+                            <div>
+                                <span class="asset-name">Ethereum</span>
+                                <span class="asset-symbol">ETH</span>
+                            </div>
+                        </div>
+                        <div class="asset-amount">
+                            <span class="amount" id="walletEthBalance">0.0000</span>
+                            <span class="value" id="walletEthValue">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="asset-item">
+                        <div class="asset-info">
+                            <i class="fas fa-dollar-sign usdt-icon"></i>
+                            <div>
+                                <span class="asset-name">Tether</span>
+                                <span class="asset-symbol">USDT</span>
+                            </div>
+                        </div>
+                        <div class="asset-amount">
+                            <span class="amount" id="walletUsdtBalance">0.00</span>
+                            <span class="value" id="walletUsdtValue">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Send Page -->
+            <div id="send" class="page">
+                <header class="page-header">
+                    <h1>Send Crypto</h1>
+                </header>
+
+                <form class="send-form" id="sendForm">
+                    <div class="form-group">
+                        <label>Select Asset</label>
+                        <select id="sendAsset" required>
+                            <option value="BTC">Bitcoin (BTC)</option>
+                            <option value="ETH">Ethereum (ETH)</option>
+                            <option value="USDT">Tether (USDT)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Recipient Address</label>
+                        <input type="text" id="sendAddress" placeholder="Enter wallet address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <div class="amount-input">
+                            <input type="number" id="sendAmount" placeholder="0.00" step="any" required>
+                            <button type="button" class="max-btn" onclick="setMaxAmount()">MAX</button>
+                        </div>
+                        <span class="available" id="availableAmount">Available: 0.0000</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Network Fee (Estimated)</label>
+                        <span class="fee" id="networkFee">$0.00</span>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Transaction
+                    </button>
+                </form>
+            </div>
+
+            <!-- Receive Page -->
+            <div id="receive" class="page">
+                <header class="page-header">
+                    <h1>Receive Crypto</h1>
+                </header>
+
+                <div class="receive-content">
+                    <div class="form-group">
+                        <label>Select Asset to Receive</label>
+                        <select id="receiveAsset" onchange="updateQRCode()">
+                            <option value="BTC">Bitcoin (BTC)</option>
+                            <option value="ETH">Ethereum (ETH)</option>
+                            <option value="USDT">Tether (USDT)</option>
+                        </select>
+                    </div>
+
+                    <div class="qr-container">
+                        <canvas id="qrCode"></canvas>
+                        <p class="qr-hint">Scan to send funds</p>
+                    </div>
+
+                    <div class="address-container">
+                        <label>Your Address</label>
+                        <div class="address-box">
+                            <input type="text" id="walletAddress" readonly>
+                            <button class="copy-btn" onclick="copyAddress()">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Only send <span id="selectedAsset">BTC</span> to this address. Sending other assets may result in permanent loss.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Suggestions Page -->
+            <div id="ai-suggestions" class="page">
+                <header class="page-header">
+                    <h1>AI Trading Suggestions</h1>
+                    <button class="refresh-btn" onclick="getAISuggestions()">
+                        <i class="fas fa-sync"></i>
+                        Refresh
+                    </button>
+                </header>
+
+                <div class="ai-status" id="aiStatus">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Status: <span id="aiConnectionStatus">Connected</span></span>
+                </div>
+
+                <div class="suggestions-container" id="suggestionsContainer">
+                    <div class="suggestion-card loading">
+                        <div class="skeleton"></div>
+                    </div>
+                </div>
+
+                <div class="market-overview">
+                    <h2>Market Overview</h2>
+                    <div class="market-cards">
+                        <div class="market-card">
+                            <span class="name">Bitcoin</span>
+                            <span class="price" id="btcPrice">$0.00</span>
+                            <span class="change positive" id="btcChange">+0.00%</span>
+                        </div>
+                        <div class="market-card">
+                            <span class="name">Ethereum</span>
+                            <span class="price" id="ethPrice">$0.00</span>
+                            <span class="change positive" id="ethChange">+0.00%</span>
+                        </div>
+                        <div class="market-card">
+                            <span class="name">USDT</span>
+                            <span class="price" id="usdtPrice">$1.00</span>
+                            <span class="change neutral">0.00%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Page -->
+            <div id="learning" class="page">
+                <header class="page-header">
+                    <h1>Learn Crypto</h1>
+                </header>
+
+                <div class="learning-search">
+                    <input type="text" id="learningQuery" placeholder="What do you want to learn about crypto?">
+                    <button onclick="getLearningContent()">
+                        <i class="fas fa-search"></i>
+                        Ask AI
+                    </button>
+                </div>
+
+                <div class="learning-topics">
+                    <h2>Quick Topics</h2>
+                    <div class="topic-chips">
+                        <button class="topic-chip" onclick="askAbout('blockchain')">
+                            <i class="fas fa-link"></i>
+                            Blockchain Basics
+                        </button>
+                        <button class="topic-chip" onclick="askAbout('wallet-security')">
+                            <i class="fas fa-shield-alt"></i>
+                            Wallet Security
+                        </button>
+                        <button class="topic-chip" onclick="askAbout('trading')">
+                            <i class="fas fa-chart-line"></i>
+                            Trading Strategies
+                        </button>
+                        <button class="topic-chip" onclick="askAbout('defi')">
+                            <i class="fas fa-coins"></i>
+                            DeFi Explained
+                        </button>
+                    </div>
+                </div>
+
+                <div class="learning-content" id="learningContent">
+                    <div class="empty-state">
+                        <i class="fas fa-book-open"></i>
+                        <p>Select a topic or ask a question to start learning</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings" class="page">
+                <header class="page-header">
+                    <h1>Settings</h1>
+                </header>
+
+                <div class="settings-section">
+                    <h2>AI Configuration</h2>
+                    <div class="setting-item">
+                        <label>Model</label>
+                        <select id="modelSelect">
+                            <option value="Qwen/Qwen3.5-397B-A17B">Qwen3.5-397B-A17B (Default)</option>
+                            <option value="Qwen/Qwen2.5-72B-Instruct">Qwen2.5-72B-Instruct</option>
+                            <option value="Qwen/Qwen2.5-32B-Instruct">Qwen2.5-32B-Instruct</option>
+                            <option value="Qwen/Qwen2-72B-Instruct">Qwen2-72B-Instruct</option>
+                        </select>
+                    </div>
+                    <p class="warning-text">
+                        <i class="fas fa-shield-alt"></i>
+                        API keys are now securely stored on the server (api.php). Never share your api.php file!
+                    </p>
+                    <button class="save-btn" onclick="saveSettings()">
+                        <i class="fas fa-save"></i>
+                        Save Settings
+                    </button>
+                </div>
+
+                <div class="settings-section">
+                    <h2>Wallet Settings</h2>
+                    <div class="setting-item">
+                        <label>Currency Display</label>
+                        <select id="currencyDisplay">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Theme</label>
+                        <select id="themeSelect">
+                            <option value="dark">Dark Mode</option>
+                            <option value="light">Light Mode</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h2>About</h2>
+                    <p class="about-text">
+                        AI Crypto Wallet v1.0 - A learning/demo application built with HTML, CSS, and JavaScript.
+                        This is NOT a production wallet. Do not store real cryptocurrency in this demo wallet.
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Message</span>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.1/qrcode.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
